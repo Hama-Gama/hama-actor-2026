@@ -89,8 +89,10 @@ export default function LanguageSwitcher({
 							<span className='w-5 h-5 rounded-full overflow-hidden shrink-0 border border-neutral-200'>
 								{/* eslint-disable-next-line @next/next/no-img-element */}
 								<img
-									src={`https://flagcdn.com/w40/${l.code}.png`}
+									src={`/flags/${l.code}.svg`}
 									alt={l.name}
+									width={20}
+									height={20}
 									className='w-full h-full object-cover'
 								/>
 							</span>

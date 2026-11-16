@@ -171,11 +171,12 @@ export default function Hero({ lang }: HeroProps) {
 									<div className='w-5 h-5 sm:w-6 sm:h-6 2xl:w-7 2xl:h-7 rounded-full bg-neutral-50 border border-neutral-200 overflow-hidden shadow-sm'>
 										{/* eslint-disable-next-line @next/next/no-img-element */}
 										<img
-											src={`https://flagcdn.com/w80/${l.countryCode}.png`}
-											srcSet={`https://flagcdn.com/w160/${l.countryCode}.png 2x`}
+											src={`/flags/${l.countryCode}.svg`}
 											alt={l.label[currentLang]}
 											width={40}
 											height={40}
+											loading='lazy'
+											decoding='async'
 											className='w-full h-full object-cover'
 										/>
 									</div>
