@@ -11,6 +11,11 @@ export const LOCALES = [
 	{ id: 'ko', code: 'kr', label: 'KO', name: '한국어' },
 ]
 
+// выше компонента, после LOCALES
+function saveLocaleCookie(id: string) {
+	document.cookie = `${LOCALE_COOKIE_NAME}=${id}; path=/; max-age=${LOCALE_COOKIE_MAX_AGE}; samesite=lax`
+}
+
 interface LanguageSwitcherProps {
 	currentLang: string
 }
@@ -43,7 +48,7 @@ export default function LanguageSwitcher({
 		if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
 
 		e.preventDefault()
-		document.cookie = `${LOCALE_COOKIE_NAME}=${id}; path=/; max-age=${LOCALE_COOKIE_MAX_AGE}; samesite=lax`
+		saveLocaleCookie(id)
 		setLangOpen(false)
 		// Хэш (#contact) сохраняем, чтобы не терять позицию
 		window.location.assign(`${pathFor(id)}${window.location.hash}`)

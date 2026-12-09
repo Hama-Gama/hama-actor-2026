@@ -63,7 +63,11 @@ export const ContactForm = ({ locale }: ContactFormProps) => {
 
 	// Момент открытия формы — для timing-проверки на сервере (см.
 	// /api/contact): бот шлёт POST сразу после GET, живой человек — нет.
-	const formLoadedAtRef = useRef(Date.now())
+	const formLoadedAtRef = useRef(0)
+
+	useEffect(() => {
+		formLoadedAtRef.current = Date.now()
+	}, [])
 
 	const messageRef = useAutoResizeTextarea(values.message ?? '')
 	const contactValueRef = useAutoResizeTextarea(values.contactValue)

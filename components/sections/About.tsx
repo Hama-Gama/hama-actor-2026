@@ -333,7 +333,7 @@ export const About = ({ locale }: { locale?: string }) => {
 						Arkayev Performance
 					</div>
 					<h3 className='font-mono text-[10px] 2xl:text-xs uppercase tracking-[0.3em] text-[#d90416] mb-2 sm:mb-3 font-bold'>
-						// {t.skillsHeading}
+						 {t.skillsHeading}
 					</h3>
 					<div className='grid grid-cols-1 sm:grid-cols-2 gap-y-2.5 sm:gap-y-3 gap-x-2.5 sm:gap-x-3 2xl:gap-y-4 2xl:gap-x-4'>
 						{SKILLS.map(skill => {
@@ -383,7 +383,7 @@ export const About = ({ locale }: { locale?: string }) => {
 			<div className='mt-6 sm:mt-8 lg:mt-10 border border-neutral-100 rounded-sm p-5 sm:p-6 md:p-8 2xl:p-10'>
 				<div className='flex items-baseline justify-between mb-5 sm:mb-6 flex-wrap gap-2'>
 					<h3 className='font-mono text-[10px] 2xl:text-xs uppercase tracking-[0.3em] text-neutral-400 font-bold'>
-						// {t.sizesHeading}
+						  {t.sizesHeading}
 					</h3>
 					<span className='font-mono text-[9px] 2xl:text-[10px] uppercase tracking-widest text-neutral-300'>
 						{t.sizesNote}

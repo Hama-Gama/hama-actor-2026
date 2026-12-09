@@ -1,40 +1,37 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useSyncExternalStore } from 'react'
 import { createPortal } from 'react-dom'
 import { QRCodeSVG } from 'qrcode.react'
 import { LuShare2, LuCopy, LuCheck, LuX } from 'react-icons/lu'
 import { toast } from 'sonner'
 
+const subscribe = () => () => {}
+
 interface ShareModalProps {
 	lang: string
 }
 
+
 export default function ShareModal({ lang }: ShareModalProps) {
 	const [isOpen, setIsOpen] = useState(false)
 	const [copied, setCopied] = useState(false)
-	const [shareUrl, setShareUrl] = useState('')
-	const [mounted, setMounted] = useState(false)
 
-	// document доступен только на клиенте — портал можно монтировать
-	// только после гидратации, иначе SSR упадёт с "document is not defined"
-	useEffect(() => {
-		setMounted(true)
-	}, [])
-
-	useEffect(() => {
-		if (typeof window !== 'undefined') {
-			setShareUrl(window.location.href)
-		}
-	}, [isOpen])
+	// document доступен только на клиенте: портал монтируем после гидратации
+	const mounted = useSyncExternalStore(
+		subscribe,
+		() => true,
+		() => false,
+	)
+	const shareUrl = useSyncExternalStore(
+		subscribe,
+		() => window.location.href,
+		() => '',
+	)
 
 	// Блокируем скролл фона, пока модалка открыта
 	useEffect(() => {
-		if (isOpen) {
-			document.body.style.overflow = 'hidden'
-		} else {
-			document.body.style.overflow = ''
-		}
+		document.body.style.overflow = isOpen ? 'hidden' : ''
 		return () => {
 			document.body.style.overflow = ''
 		}

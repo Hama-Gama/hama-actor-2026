@@ -64,7 +64,7 @@ export const PhotoGallery = ({ locale }: { locale?: string }) => {
 						{t.heading}
 					</h2>
 					<span className='font-mono text-[10px] uppercase tracking-[0.3em] text-neutral-400 hidden sm:inline-block'>
-						// {t.sub}
+						 {t.sub}
 					</span>
 				</div>
 

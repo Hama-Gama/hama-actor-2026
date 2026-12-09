@@ -70,7 +70,7 @@ export const Filmography = ({ locale }: FilmographyProps) => {
 		>
 			<div className='mb-6 sm:mb-2'>
 				<span className='font-mono text-[10px] uppercase tracking-[0.4em] text-[#d90416] mb-3 sm:mb-4 block font-bold'>
-					// {t.sub}
+					 {t.sub}
 				</span>
 				<h2 className='font-display text-2xl sm:text-3xl lg:text-4xl 2xl:text-5xl font-bold uppercase italic tracking-tighter'>
 					{t.heading}

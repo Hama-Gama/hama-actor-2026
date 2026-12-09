@@ -120,7 +120,7 @@ export default function Hero({ lang }: HeroProps) {
 						</h1>
 
 						<p className='font-mono text-xs sm:text-sm text-neutral-500 uppercase tracking-[0.15em] sm:tracking-[0.2em]'>
-							// {content.aka}
+							 {content.aka}
 						</p>
 					</div>
 
